@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I like you</title>
+<meta name="claude:search" content="A romantic page that says “I like u” in script lettering while hearts float up. A digital love note or confession card.">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*:before,*:after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 30%,#7a1f45,#2a0a1f 75%);color:#ffe9ee;font:500 1.35rem/1.6 "Cormorant Garamond",Georgia,serif;text-align:center;overflow:hidden}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;position:relative;z-index:1}
+h1{font:400 clamp(3rem,22vmin,14rem)/1.15 "Great Vibes",cursive;margin:0;max-width:100%;white-space:nowrap;color:#ffc2d1}
+button{font:inherit;cursor:pointer;border:0;border-radius:99px;padding:10px 26px;background:#ffc2d1;color:#4a0f2b;margin:6px}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#env{width:min(260px,70vw);aspect-ratio:3/2;border-radius:8px;padding:0;position:relative;background:#f7a8bd;box-shadow:0 20px 50px #0007}
+#env:before{content:"";position:absolute;inset:0;background:#ffc2d1;clip-path:polygon(0 0,100% 0,50% 62%)}
+#env span{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);font-size:3rem;color:#a5133f}
+#letter{display:none;background:#fff5f6;color:#4a0f2b;border-radius:6px;padding:28px 24px;max-width:420px;box-shadow:0 20px 60px #0008}
+#letter h1{color:#a5133f;font-size:3.6rem;margin:0}
+.no{background:transparent;color:#a5133f;border:1px solid #a5133f}
+.heart{position:fixed;bottom:-40px;color:#ff7a9c;pointer-events:none;animation:up linear forwards}
+@keyframes up{to{transform:translateY(-115vh) rotate(30deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.heart{display:none}}
+h1{text-shadow:0 0 30px #ff5c8a}
+#open{background:none;font-size:clamp(5rem,24vmin,10rem);line-height:1;color:#ff5c8a;padding:0 20px;animation:beat 1.2s infinite}
+.name{font:400 clamp(2rem,9vmin,5rem)/1.3 "Great Vibes",cursive;margin:12px 0 0;color:#ffc2d1}
+@keyframes beat{15%{transform:scale(1.15)}30%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#open{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <section id="first">
+    <h1>For Ihssan</h1>
+    <button id="open" aria-label="Open your surprise">♥</button>
+    <p>Tap the heart</p>
+  </section>
+  <section id="then" hidden>
+    <p class="name">I just wana say hhhhhhh</p>
+    <h1>I like u</h1>
+  </section>
+</main>
+<script>
+function heart(){const h=document.createElement('span');h.className='heart';h.textContent='♥';h.style.left=Math.random()*100+'vw';h.style.fontSize=14+Math.random()*28+'px';h.style.animationDuration=5+Math.random()*5+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),10000)}
+setInterval(heart,600);
+document.getElementById('open').onclick=()=>{document.getElementById('first').hidden=true;document.getElementById('then').hidden=false;for(let i=0;i<50;i++)setTimeout(heart,i*40)};
+</script>
+</body>
+</html>
